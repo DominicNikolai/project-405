@@ -24,13 +24,14 @@ body {
   aspect-ratio: 1;
   display: grid;
 }
+
 .web > span {
   --segment-angle: calc(360deg / var(--segments));
   grid-area: 1/1;
   display: grid;
   rotate: calc(var(--segment-angle) * var(--idx) + var(--segment-angle) / 2);
 }
-/* lines */
+
 .web > span::after {
   grid-area: 1/1;
   content: '';
