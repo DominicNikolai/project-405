@@ -1,0 +1,60 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+body {
+  background-color: #1d1e22;
+  background-image: radial-gradient(#42093b, #1d1e22);
+  height: 100vh;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+}
+.web {
+  --size: 100vmin;
+  --segments: 12;
+  --line-color: rgb(255 255 255 / 0.5);
+  --line-size: 0.25vmin;
+  --line-spacing: 6vmin;
+
+  width: var(--size);
+  aspect-ratio: 1;
+  display: grid;
+}
+.web > span {
+  --segment-angle: calc(360deg / var(--segments));
+  grid-area: 1/1;
+  display: grid;
+  rotate: calc(var(--segment-angle) * var(--idx) + var(--segment-angle) / 2);
+}
+/* lines */
+.web > span::after {
+  grid-area: 1/1;
+  content: '';
+  width: var(--line-size);
+  justify-self: center;
+  background-color: var(--line-color);
+  rotate: calc(var(--segment-angle) / -2);
+  scale: 1 5;
+}
+/* rings */
+.web > span::before {
+  content: '';
+  grid-area: 1/1;
+  width: 100%;
+  --stop1: calc(var(--line-spacing));
+  --stop2: calc(var(--stop1) + var(--line-size));
+  background-image: repeating-radial-gradient(
+    circle at center -25%,
+    #0000 0 var(--stop1),
+    var(--line-color) var(--stop1) var(--stop2)
+  );
+  --mask-image: conic-gradient(
+    #000 0 calc(var(--segment-angle) / 2),
+    #0000 calc(var(--segment-angle) / 2) calc(360deg - var(--segment-angle) / 2),
+    #000 calc(360deg - var(--segment-angle) / 2) 360deg
+  );
+  -webkit-mask-image: var(--mask-image);
+  mask-image: var(--mask-image);
+}
