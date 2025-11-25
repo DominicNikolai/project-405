@@ -38,7 +38,7 @@ body {
   rotate: calc(var(--segment-angle) / -2);
   scale: 1 5;
 }
-/* rings */
+
 .web > span::before {
   content: '';
   grid-area: 1/1;
